@@ -1,0 +1,4 @@
+/* Prueba temporal de la Fase 3: tamaño fijo en px en el body */
+body {
+  font-size: 16px;
+}
