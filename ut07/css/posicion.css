@@ -1,0 +1,176 @@
+/* ==========================================================
+   BiciRuta · Posicionamiento (UT 7)
+   Práctica 07 · LM · Héctor Ruiz
+   Todas las reglas de esta práctica van aquí.
+   estilos.css (práctica 06) no se modifica.
+
+   Orden de las capas (z-index), de abajo arriba:
+     · contenido normal (main, tarjetas)           → sin z-index
+     · insignias de descuento                       → absolute, sin z-index
+       (ya pintan encima de la foto por estar posicionadas)
+     · cabecera sticky (con el panel del carrito)   → z-index: 10
+       el contenido pasa por debajo al desplazarse
+     · aviso de cookies fixed                        → z-index: 20
+       tiene que quedar por encima de todo, también de la cabecera
+   ========================================================== */
+
+/* Fase 1 · display y overflow ------------------------------ */
+
+/* Franja de categorías: una sola línea con scroll horizontal */
+.categorias {
+  background-color: #F4EAD8;
+  border-bottom: 1px solid #D9D2C3;
+}
+
+.categorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  white-space: nowrap;        /* ningún salto de línea entre los enlaces */
+  overflow-x: auto;           /* si no caben, barra de desplazamiento horizontal */
+}
+
+.categorias li {
+  display: inline-block;      /* los li se ponen en fila, no uno debajo de otro */
+  margin-right: 0.5rem;
+}
+
+/* Enlaces en forma de «píldora»: inline-block respeta padding y width */
+.categorias a {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border: 2px solid #152A1D;
+  border-radius: 999px;
+  color: #152A1D;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: #FFFFFF;
+}
+
+.categorias a:hover {
+  background-color: #152A1D;
+  color: #F4EAD8;
+}
+
+/* Descripciones en una sola línea con puntos suspensivos */
+.descripcion {
+  white-space: nowrap;        /* 1. no partir la línea */
+  overflow: hidden;           /* 2. esconder lo que sobresale */
+  text-overflow: ellipsis;    /* 3. poner «…» donde se corta */
+}
+
+/* Producto agotado: no se ve y no deja hueco */
+.agotado {
+  display: none;
+}
+
+/* Fase 2 · cabecera fija ----------------------------------- */
+
+.cabecera {
+  position: sticky;           /* ocupa su sitio y se pega arriba al llegar */
+  top: 0;
+  z-index: 10;                /* el contenido pasa por debajo al hacer scroll */
+}
+
+.cabecera > img {
+  width: 160px;               /* logo reducido */
+  height: auto;
+}
+
+/* Fase 3 · insignias y panel del carrito ------------------- */
+
+/* La foto es el contenedor de referencia de la insignia */
+.foto {
+  position: relative;
+}
+
+.insignia {
+  position: absolute;         /* se coloca respecto a .foto (su antecesor posicionado) */
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;       /* forma de píldora */
+  background-color: #152A1D;
+  color: #FFFFFF;             /* blanco sobre verde: 15,2:1 */
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Carrito en la esquina superior derecha de la cabecera.
+   La cabecera es sticky, así que ya está posicionada y sirve de referencia. */
+.carrito {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+
+.carrito summary {
+  list-style: none;           /* quita el triángulo */
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: #E6945A;
+  color: #152A1D;             /* 6,3:1 */
+  font-weight: 700;
+}
+
+.carrito summary::-webkit-details-marker {
+  display: none;
+}
+
+.carrito summary:focus-visible {
+  outline: 3px solid #F4EAD8;
+  outline-offset: 2px;
+}
+
+/* El panel flota debajo del botón sin empujar nada.
+   Su referencia es el propio <details>, que también está posicionado (absolute). */
+.panel-carrito {
+  position: absolute;
+  top: calc(100% + 0.5rem);   /* justo debajo del botón, con 0,5rem de separación */
+  right: 0;
+  width: 16rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  color: #222222;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.panel-carrito p {
+  margin: 0 0 0.5rem;
+}
+
+.panel-carrito ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+
+/* Fase 4 · z-index y aviso de cookies ---------------------- */
+
+.cookies {
+  position: fixed;            /* pegado a la ventana, no a la página */
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;                /* por encima de todo, incluida la cabecera (10) */
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  border: 2px solid #E6945A;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cookies p {
+  margin: 0;
+}
+
+.cookies .boton {
+  margin-left: 0.5rem;
+}
+
+/* Hueco al final para que el aviso no tape el texto del pie */
+.pie {
+  padding-bottom: 8rem;
+}

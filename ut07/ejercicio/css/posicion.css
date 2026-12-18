@@ -1,0 +1,116 @@
+/* =========================================================
+   Taller BiciRuta · Posicionamiento (ejercicio UT7)
+   Héctor Ruiz · Práctica 07 · LM
+   Copia de la página de la práctica 06 con display,
+   sticky, absolute y z-index. taller.css no se toca.
+
+   Capas (z-index), de abajo arriba:
+     1. Contenido normal (secciones)           → sin z-index
+     2. Etiqueta «Más pedida»                  → z-index: 1
+        tiene que verse encima de su tarjeta
+     3. Cabecera sticky                        → z-index: 10
+        la etiqueta también está posicionada y, sin este
+        z-index, pasaría POR ENCIMA de la cabecera al hacer scroll
+     4. Botón flotante «Pedir cita»            → z-index: 20
+        siempre visible, también sobre la cabecera
+   ========================================================= */
+
+/* ---------- 1. Flujo modificado con display ---------- */
+
+/* El menú ya usa inline-block (taller.css: nav > ul > li),
+   así los enlaces van en fila y respetan margin y padding. */
+nav > ul > li > a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+/* Aviso que solo tiene sentido en papel: oculto en pantalla */
+.solo-impresion {
+  display: none;
+}
+
+@media print {
+  .solo-impresion {
+    display: block;
+    border: 1px solid #152A1D;
+    padding: 0.5rem 1rem;
+  }
+  /* En papel no hacen falta la cabecera fija ni el botón flotante */
+  .cabecera {
+    position: static;
+  }
+  .boton-cita {
+    display: none;
+  }
+}
+
+/* ---------- 2. Cabecera fija con sticky ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-top: 0.75rem;
+  background-color: #ffffff;
+}
+
+.cabecera nav {
+  margin: 0.5rem 0 0.75rem;
+}
+
+/* ---------- 3. Etiqueta absoluta dentro de un relative ---------- */
+#servicios ul {
+  list-style: none;
+  padding: 0;
+}
+
+#servicios li {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #D5DED8;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+/* El li destacado es el contenedor de referencia de la etiqueta */
+#servicios li.destacado {
+  position: relative;
+  border: 2px solid #E6945A;
+  padding-top: 1.25rem;
+}
+
+.etiqueta {
+  position: absolute;
+  top: -0.8rem;              /* medio fuera, sobre el borde de la tarjeta */
+  right: 1rem;
+  z-index: 1;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  background-color: #152A1D;
+  color: #F4EAD8;            /* 12,75:1 */
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- 4. Botón flotante (capa más alta) ---------- */
+.boton-cita {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 20;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background-color: #E6945A;
+  color: #152A1D;            /* 6,34:1 */
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.boton-cita:hover {
+  background-color: #F4EAD8;
+}
+
+/* El último bloque deja sitio para que el botón no tape su texto */
+#contacto {
+  margin-bottom: 5rem;
+}
